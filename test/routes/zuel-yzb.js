@@ -47,6 +47,6 @@ it('通过 puppy 只采集指定招生栏目列表，保留完整标题、HTTPS 
     expect(notice.pubDate.toISOString()).toBe('2026-09-10T16:00:00.000Z');
     expect(getInstance).toHaveBeenCalledTimes(1);
     expect(scrapeUrl).toHaveBeenCalledTimes(1);
-    expect(scrapeUrl).toHaveBeenCalledWith(`${host}/4643/list.htm`);
+    expect(scrapeUrl).toHaveBeenCalledWith(`${host}/4643/list.htm`, { selector: '#wp_news_w6 .news_list > .news', waitForLink: false });
     expect(got).not.toHaveBeenCalled();
 });
