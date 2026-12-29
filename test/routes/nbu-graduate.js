@@ -23,7 +23,8 @@ it('keeps the original Ningbo masters channel identity with HTTPS links and hist
 
     await route(ctx);
 
-    expect(scrapeUrl.mock.calls).toEqual([[list], [detail]]);
+    expect(scrapeUrl.mock.calls.map(([url]) => url)).toEqual([list, detail]);
+    expect(scrapeUrl).toHaveBeenNthCalledWith(1, list, { selector: '#main .inner-post .entry-header', waitForLink: false });
     expect(ctx.state.data.title).toBe('宁波大学研究生院 - 硕士生招生');
     expect(ctx.state.data.link).toBe(list);
     expect(ctx.state.data.item).toEqual([{
