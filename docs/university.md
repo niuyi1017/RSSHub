@@ -1006,11 +1006,11 @@ pageClass: routes
 
 ### 研究生招生网
 
-<Route author="yanbot-team" example="/cqmu/yjszs/index" path="/cqmu/yjszs/index" :paramsDesc="['分类，见下表, 未列出的type可在对应页 URL 中找到']" radar="1">
+<Route author="yanbot-team" example="/cqmu/yjszs/index" path="/cqmu/yjszs/:type" :paramsDesc="['分类。现有 tzgg-75 继续汇总首页四个在用栏目']" radar="1">
 
-| 首页（通知公告、招生动态、招生简章、信息公开） |
-| ---------------------------------------------- |
-| index                                          |
+| 首页汇总 | 通知公告 | 招生动态 | 招生简章 | 信息公开 | 统招生旧档 |
+| -------- | -------- | -------- | -------- | -------- | ---------- |
+| index    | index-tzgg | index-zsdt | index-zsjz | index-xxgk | ssszs-tzs |
 
 </Route>
 

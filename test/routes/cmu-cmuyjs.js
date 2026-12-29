@@ -39,7 +39,7 @@ it('仅采集统考硕士列表中的有效公告，保留完整标题和日期�
     expect(ctx.state.data.item[0].pubDate.toISOString()).toBe('2026-04-24T16:00:00.000Z');
     expect(ctx.state.data.item[1].pubDate.toISOString()).toBe('2026-06-04T16:00:00.000Z');
     expect(scrapeUrl).toHaveBeenCalledTimes(1);
-    expect(scrapeUrl).toHaveBeenCalledWith(pageUrl);
+    expect(scrapeUrl).toHaveBeenCalledWith(pageUrl, { selector: 'table.winstyle1022523 > tbody > tr:has(a.c1022523)', waitForLink: false });
     expect(got).not.toHaveBeenCalled();
     const source = radar['cmu.edu.cn'].www[0];
     expect(source.source).toEqual(['/cmuyjs/zsxx/:type.htm']);
