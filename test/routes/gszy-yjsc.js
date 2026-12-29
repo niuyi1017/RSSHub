@@ -46,6 +46,6 @@ it('通过 puppy 只采集硕士招生列表，标题排除日期并保留完整
     expect(charter.pubDate.toISOString()).toBe('2026-09-13T16:00:00.000Z');
     expect(getInstance).toHaveBeenCalledTimes(1);
     expect(scrapeUrl).toHaveBeenCalledTimes(1);
-    expect(scrapeUrl).toHaveBeenCalledWith(pageUrl);
+    expect(scrapeUrl).toHaveBeenCalledWith(pageUrl, { selector: '.main_er_right .list_news_ul > .list_news_li a[href]', waitForLink: true });
     expect(got).not.toHaveBeenCalled();
 });
