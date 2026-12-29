@@ -13,7 +13,7 @@ jest.mock('@/utils/got', () => jest.fn());
 beforeEach(() => got.mockReset());
 
 function context(type) {
-    return { params: { type }, state: {}, cache: { tryGet: async (key, fn) => fn() } };
+    return { params: { type }, state: {}, cache: { tryGet: (key, fn) => fn() } };
 }
 
 const routes = [
