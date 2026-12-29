@@ -115,12 +115,14 @@ it('maps the retired HBFU column and preserves the epoch timestamp', async () =>
     expect(new Date(ctx.state.data.item[0].pubDate).getTime()).toBe(dtime);
 });
 
-it('uses the current CQMU notice list instead of fetching the whole homepage', async () => {
-    got.mockResolvedValue({ data: '<ul class="n_listxx1"><li><h2><a href="../info/1119/2873.htm">招生公告</a><span class="time">2026-07-30</span></h2></li></ul>' });
-    const ctx = context('tzgg-75');
+it('uses the current CQMU notice list for the explicit notice section', async () => {
+    got.mockResolvedValueOnce({ data: '<ul class="n_listxx1"><li><h2><a href="../info/1119/2873.htm">招生公告</a><span class="time">2026-07-30</span></h2></li></ul>' });
+    got.mockResolvedValueOnce({ data: '<div id="vsb_content">公告正文</div>' });
+    const ctx = context('index-tzgg');
     await require('@/v2/cqmu/yjszs')(ctx);
     expect(got.mock.calls[0][0]).toBe('https://yjszs.cqmu.edu.cn/index/tzgg.htm');
     expect(ctx.state.data.item).toHaveLength(1);
+    expect(ctx.state.data.item[0].description).toContain('公告正文');
 });
 
 it.each([
